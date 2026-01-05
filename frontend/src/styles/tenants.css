@@ -1,0 +1,110 @@
+.tenant-profile-container {
+  height: 100%;
+  width: 100%;
+  margin: auto;
+  padding: 0 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.tenant-profile-container h1 {
+
+  margin-bottom: 24px;
+}
+
+.add-button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  border-radius: 2px;
+}
+
+/*.add-button button {*/
+/*  background: #1976d2;*/
+/*  color: #fff;*/
+/*  border: none;*/
+/*  padding: 8px 20px;*/
+/*  border-radius: 4px;*/
+/*  cursor: pointer;*/
+/*  font-weight: 500;*/
+/*  transition: background 0.2s;*/
+/*}*/
+
+.add-btn-all{
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.add-button button:hover {
+  background: #1565c0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+th, td {
+  padding: 12px 8px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background: #f5f5f5;
+  font-weight: 600;
+}
+
+tr:hover {
+  background: #f9f9f9;
+}
+
+button {
+  margin-right: 8px;
+  background: #e0e0e0;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+button:last-child {
+  margin-right: 0;
+}
+
+button:hover {
+  background: #bdbdbd;
+}
+
+.next-button {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+
+}
+
+.next-button button {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.next-button button:hover {
+  background-color: #1565c0;
+}

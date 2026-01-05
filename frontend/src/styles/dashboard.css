@@ -1,0 +1,186 @@
+.dashboard-container {
+    height: 100%;
+    width: 100%;
+    margin: auto;
+    padding: 0 16px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.cards-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: nowrap;
+    margin-bottom: 30px;
+    justify-content: flex-start;
+}
+
+.cards-container > div {
+    flex: 0 0 310px;
+    padding: 25px;
+    border-radius: 16px;
+    color: #fff;
+    position: relative;
+    min-width: 220px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    cursor: default;
+    transition: all 0.3s ease;
+    text-align: left;
+    height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Card background colors with gradients */
+.tenants-card {
+    background: linear-gradient(135deg, #4CAF50 0%, #43A047 100%);
+}
+
+.rooms-card {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.collectives-card {
+    background: linear-gradient(135deg, #673AB7 0%, #512DA8 100%);
+}
+
+.collectibles-card {
+    background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%);
+}
+
+/* Card content container */
+.card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* Number and icon container */
+.number-icon-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+/* Card number styling - left side */
+.count-number {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.95);
+    flex: 1;
+}
+
+/* Icon container - right side */
+.icon-container {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    margin-left: 10px;
+}
+
+/* Card icon styling */
+.card-icon {
+    font-size: 60px;
+    position: absolute;
+    /*color: rgba(255, 255, 255, 0.8);*/
+    opacity: 0.9;
+}
+
+/* Card title styling - below the number/icon */
+.card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: left;
+}
+
+/* View Details link at bottom right */
+.more-info {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    cursor: pointer;
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+}
+
+.more-info:hover {
+    color: rgba(255, 255, 255, 1);
+    text-decoration: underline;
+}
+
+/* Card hover effect */
+.cards-container > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* More info section */
+.more-info-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.more-info-section h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.more-info-section h3 {
+    margin-bottom: 10px;
+    margin-top: 15px;
+    color: #555;
+}
+
+.more-info-section ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 5px 0 15px 0;
+}
+
+.more-info-section li {
+    margin-bottom: 5px;
+    color: #444;
+}
+
+@media (max-width: 900px) {
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .cards-container > div {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .count-number {
+        font-size: 40px;
+    }
+
+    .card-icon {
+        font-size: 28px;
+    }
+}

@@ -1,0 +1,381 @@
+.rooms-container {
+    height: 100%;
+    width: 100%;
+    margin: auto;
+    padding: 0 16px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.rooms-container h2 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* Boarding House Selection */
+.boarding-house-container {
+    padding: 30px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.boarding-house-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.boarding-house-subtitle {
+    font-size: 16px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.boarding-house-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.boarding-house-item {
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 400px;
+    margin: auto;
+}
+
+.boarding-house-item:hover {
+    border-color: #1976d2;
+    background: #f8fafc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.15);
+}
+
+.house-content {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    gap: 20px;
+}
+
+.house-icon {
+    background: rgba(25, 118, 210, 0.1);
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.house-icon svg {
+    font-size: 24px;
+    color: #1976d2;
+}
+
+.house-details {
+    flex: 1;
+}
+
+.house-details h3 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.house-details p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.house-arrow {
+    color: #999;
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.boarding-house-item:hover .house-arrow {
+    color: #1976d2;
+    transform: translateX(4px);
+}
+
+.no-houses-message {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-style: italic;
+    border: 2px dashed #e0e0e0;
+    border-radius: 12px;
+    background: #fafafa;
+}
+
+/* Rooms Cards - UPDATED with dashboard-style hover effect */
+.rooms-cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: nowrap;
+    margin-bottom: 30px;
+    justify-content: flex-start;
+}
+
+.rooms-cards .card {
+    flex: 0 0 310px;
+    padding: 25px;
+    border-radius: 16px;
+    color: #fff;
+    position: relative;
+    min-width: 220px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: auto;
+}
+
+/* Card background colors with gradients */
+.total-rooms {
+    background: linear-gradient(135deg, #4CAF50 0%, #43A047 100%);
+}
+
+.available-rooms {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.occupied-rooms {
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+}
+
+.maintenance-rooms {
+    background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%);
+}
+
+/* Card number styling - large at top left */
+.room-count {
+    font-size: 48px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* Card title styling - below the number */
+.room-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 10px 0 0 0;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: left;
+}
+
+/* Card hover effect - SAME as dashboard cards */
+.rooms-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Highlight the active card */
+.rooms-cards .card.active-filter {
+    border: 3px solid #000000;
+    box-shadow: 0 8px 14px rgba(0,0,0,0.25);
+    transform: translateY(-5px);
+}
+
+/* The rest of the CSS remains exactly the same as before */
+.rooms-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.boarding-house-container li,
+.rooms-list li {
+    margin-bottom: 12px;
+}
+
+.boarding-house-container button {
+    background: #1976d2;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.boarding-house-container button:hover {
+    background: #1565c0;
+}
+
+.rooms-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+}
+.rooms-list h1{
+    margin-bottom: 40px;
+}
+.rooms-list th,
+.rooms-list td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+.rooms-list th {
+    background: #f5f5f5;
+    font-weight: 600;
+}
+
+.rooms-list tr:hover {
+    background: #f9f9f9;
+}
+
+/*.rooms-list button {*/
+
+/*    border: none;*/
+/*    padding: 6px 14px;*/
+/*    border-radius: 4px;*/
+/*    cursor: pointer;*/
+/*    font-size: 0.95rem;*/
+/*    transition: background 0.2s;*/
+
+/*}*/
+
+.rooms-list button:hover {
+    background: #1565c0;
+}
+
+.rooms-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /*margin-bottom: 15px;*/
+    gap: 10px;
+}
+
+/*.rooms-header .left-buttons {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    gap: 10px;*/
+/*}*/
+
+.back-btn {
+    padding: 8px 16px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background-color: #1565c0;
+}
+
+.add-room-btn {
+    padding: 8px 16px;
+    background-color: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.add-room-btn:hover {
+    background-color: #1565c0;
+}
+
+/* Room table styling */
+.rooms-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.rooms-list th,
+.rooms-list td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.rooms-list th {
+    background-color: #f4f4f4;
+    font-weight: 600;
+}
+
+/* Pagination controls */
+.pagination-controls {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.pagination-controls button {
+    padding: 5px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2196f3;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.pagination-controls button:disabled {
+    background-color: #bbb;
+    cursor: not-allowed;
+}
+
+.pagination-controls button:hover:not(:disabled) {
+    background-color: #1976d2;
+}
+
+/* Back & Add buttons */
+.back-btn,
+.add-room-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    margin: 10px 5px 20px 0;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.back-btn {
+    background-color: #9e9e9e;
+    color: #fff;
+}
+
+.back-btn:hover {
+    background-color: #7e7e7e;
+}
+
+.add-room-btn {
+    background-color: #4caf50;
+    color: #fff;
+}
+
+.add-room-btn:hover {
+    background-color: #388e3c;
+}

@@ -1,0 +1,258 @@
+/*.add-tenant-modal {*/
+/*    position: fixed;*/
+/*    top: 0;*/
+/*    left: 0;*/
+/*    width: 100%;*/
+/*    height: 100%;*/
+/*    background: rgba(0, 0, 0, 0.5);*/
+/*    display: flex;*/
+/*    justify-content: center;*/
+/*    align-items: center;*/
+/*    z-index: 1000;*/
+/*    backdrop-filter: blur(px);*/
+/*    animation: fadeIn 0.3s ease;*/
+/*}*/
+
+/*.add-tenant-box {*/
+/*    background: white;*/
+/*    !*width: 650px;*!*/
+/*    border-radius: 16px;*/
+/*    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);*/
+/*    overflow: hidden;*/
+/*    animation: slideUp 0.4s ease;*/
+/*}*/
+
+.add-tenants-form {
+    padding: 20px;
+}
+
+.error-message {
+    background: rgba(244, 67, 54, 0.1);
+    /*border-left: 4px solid #f44336;*/
+    padding: 12px 32px;
+    margin: 0 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #f44336;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.error-message span {
+    font-weight: 500;
+}
+
+
+.addtenant-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.addtenant-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.addtenant-form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.input-icon {
+    color: #1976d2;
+    font-size: 14px;
+}
+
+.form-input {
+    padding: 14px 16px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fff;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.1);
+}
+
+.form-input::placeholder {
+    color: #999;
+}
+
+/*.form-footer {*/
+/*    margin-bottom: 24px;*/
+/*    padding: 16px;*/
+/*    background: #f8f9fa;*/
+/*    border-radius: 10px;*/
+/*    border: 1px solid #e9ecef;*/
+/*}*/
+
+/*.info-text {*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    gap: 10px;*/
+/*    margin: 0;*/
+/*    font-size: 13px;*/
+/*    color: #666;*/
+/*    font-weight: 500;*/
+/*}*/
+
+/*.info-icon {*/
+/*    color: #1976d2;*/
+/*    font-size: 14px;*/
+/*    flex-shrink: 0;*/
+/*}*/
+
+.add-tenant-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.cancel-btn {
+    background: #f5f5f5;
+    color: #666;
+    border: 1px solid #e0e0e0;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.add-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.add-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.add-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.25);
+}
+
+.btn-icon {
+    font-size: 14px;
+}
+
+ /*Shared modal styles (can reuse from editTenant.css)*/
+/*.addingtenant-modal-header {*/
+/*    display: flex;*/
+/*    justify-content: space-between;*/
+/*    align-items: flex-start;*/
+/*    padding: 10px;*/
+/*    background: linear-gradient(135deg, #0a6500 0%, #1565c0 100%);*/
+/*    color: white;*/
+/*}*/
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-icon {
+    font-size: 28px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.addingtenant-modal-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.subtitle {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/*.close-btn {*/
+/*    background: rgba(255, 255, 255, 0.2);*/
+/*    border: none;*/
+/*    width: 40px;*/
+/*    height: 40px;*/
+/*    border-radius: 50%;*/
+/*    display: flex;*/
+/*    align-items: center;*/
+/*    justify-content: center;*/
+/*    color: white;*/
+/*    cursor: pointer;*/
+/*    font-size: 18px;*/
+/*    transition: all 0.3s ease;*/
+/*}*/
+
+/*.close-btn:hover {*/
+/*    background: rgba(255, 255, 255, 0.3);*/
+/*    transform: rotate(90deg);*/
+/*}*/
+
+/* Responsive design */
+@media (max-width: 680px) {
+    .add-tenant-box {
+        width: 95%;
+        margin: 0 10px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .addingtenant-modal-header {
+        padding: 20px;
+    }
+
+    .add-tenants-form {
+        padding: 20px;
+    }
+
+    .error-message {
+        margin: 0 20px;
+        padding: 12px 20px;
+    }
+
+    .add-tenant-buttons {
+        flex-direction: column;
+    }
+
+    .cancel-btn,
+    .add-btn {
+        width: 100%;
+    }
+}

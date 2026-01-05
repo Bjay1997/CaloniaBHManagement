@@ -1,0 +1,25 @@
+/* styles/tenantlayout.css */
+.tenant-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+.tenant-content {
+    flex: 1;
+    margin-left: 250px; /* Match tenant sidebar width */
+    padding: 20px;
+    min-height: 100vh;
+    width: calc(100% - 250px);
+    box-sizing: border-box;
+    background-color: #f5f5f5;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .tenant-content {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+        padding: 15px;
+    }
+}

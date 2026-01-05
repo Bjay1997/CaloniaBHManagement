@@ -1,0 +1,51 @@
+.tenant-profile {
+  padding: 25px;
+}
+
+.profile-title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.profile-subtitle {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.profile-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 columns */
+  gap: 20px;
+}
+
+.profile-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+}
+
+.profile-card h2 {
+  margin-bottom: 15px;
+  font-size: 20px;
+  border-left: 4px solid #4e8cff;
+  padding-left: 10px;
+}
+
+.profile-row {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.profile-row label {
+  font-weight: 600;
+  color: #444;
+}
+
+.profile-row span {
+  color: #333;
+}

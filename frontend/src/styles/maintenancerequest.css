@@ -1,0 +1,30 @@
+.maintenance-form {
+  margin: 20px 0;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.maintenance-form div {
+  margin-bottom: 10px;
+}
+
+.maintenance-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.maintenance-form textarea {
+  width: 100%;
+  height: 80px;
+  padding: 5px;
+}
+
+.maintenance-form input[type="file"] {
+  display: block;
+}
+
+.maintenance-form button {
+  padding: 8px 16px;
+}

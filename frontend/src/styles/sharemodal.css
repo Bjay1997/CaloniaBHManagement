@@ -1,0 +1,2423 @@
+/* ==================== */
+/* TABLE OF CONTENTS */
+/* ==================== */
+/*
+1. Modal Base Styles
+2. Form Elements
+3. Status & Badges
+4. Payment Components
+5. Room & Tenant Components
+6. Tenant Search & Select
+7. Buttons
+8. Animations
+9. Media Queries
+*/
+
+/* ==================== */
+/* 1. MODAL BASE STYLES */
+/* ==================== */
+
+/* Modal Overlay */
+.shared-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+    animation: shared-modal-fadeIn 0.3s ease;
+}
+
+/* Modal Container */
+.shared-modal-container {
+    background: white;
+    width: 700px;
+    max-width: 95%;
+    max-height: 90vh;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    animation: shared-modal-slideUp 0.4s ease;
+}
+
+/* Modal size variations */
+.shared-modal-container-sm {
+    width: 500px;
+}
+
+.shared-modal-container-md {
+    width: 700px;
+}
+
+.shared-modal-container-lg {
+    width: 900px;
+}
+
+/* Modal Header */
+.shared-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px 32px;
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+
+}
+
+.shared-modal-header-edittenant {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px 32px;
+    background: linear-gradient(135deg, #FF9800 0%, #FF9800 100%);
+    color: white;
+
+}
+
+.shared-modal-header-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.shared-modal-header-icon {
+    font-size: 58px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.shared-form-input-error {
+    border-color: #f44336 !important;
+    background-color: #fff8f8 !important;
+}
+
+.shared-form-error-text {
+    color: #f44336;
+    font-size: 12px;
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+.shared-form-help-text {
+    font-size: 12px;
+    color: #666;
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+.shared-modal-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.shared-modal-subtitle {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.shared-modal-close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.shared-modal-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* Modal Messages */
+.shared-modal-error {
+    /*top: 10px;*/
+    justify-content: center;
+    background: rgba(244, 67, 54, 0.1);
+    /*border-left: 4px solid #f44336;*/
+    padding: 12px 32px;
+    margin: 0 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #f44336;
+    display: flex;
+    align-items: center;
+    /*gap: 8px;*/
+}
+
+.shared-modal-error span {
+    font-weight: 500;
+}
+
+.shared-modal-success {
+    background: rgba(76, 175, 80, 0.1);
+    border-left: 4px solid #4CAF50;
+    padding: 12px 32px;
+    margin: 0 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #2E7D32;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shared-modal-success span {
+    font-weight: 500;
+}
+
+.shared-modal-warning {
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid #FFC107;
+    padding: 12px 32px;
+    margin: 0 32px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #FF8F00;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shared-modal-warning span {
+    font-weight: 500;
+}
+
+/* Modal Info */
+.shared-modal-info {
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.shared-modal-info-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.shared-modal-info-icon {
+    color: #1976d2;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* Modal Actions */
+.shared-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #f0f0f0;
+}
+
+/* ==================== */
+/* 2. FORM ELEMENTS */
+/* ==================== */
+
+/* Modal Form */
+.shared-modal-form {
+    padding: 32px;
+    overflow-y: auto;
+    max-height: calc(90vh - 200px);
+}
+
+.shared-modal-form-single {
+    padding: 32px;
+}
+
+.shared-modal-form-single .shared-form-group {
+    margin-bottom: 20px;
+}
+
+.shared-modal-form-simple .shared-form-input {
+    font-size: 16px;
+    padding: 16px;
+}
+
+.shared-modal-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+/* Form Groups */
+.shared-form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.shared-form-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.shared-form-label-icon {
+    color: #1976d2;
+    font-size: 14px;
+}
+
+/* Form Inputs */
+.shared-form-input {
+    padding: 14px 16px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: #fff;
+    font-family: 'Poppins', sans-serif;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.shared-form-input:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 4px rgba(25, 118, 210, 0.1);
+}
+
+.shared-form-input::placeholder {
+    color: #999;
+}
+
+/* Select dropdown styling */
+.shared-form-input[type="text"],
+.shared-form-input[type="email"],
+.shared-form-input[type="password"],
+.shared-form-input[type="tel"],
+.shared-form-input[type="number"],
+.shared-form-input[type="date"],
+.shared-form-input[type="time"],
+.shared-form-input[type="datetime-local"],
+.shared-form-input[type="month"],
+.shared-form-input[type="week"],
+.shared-form-input[type="url"],
+.shared-form-input[type="search"],
+.shared-form-input[type="color"],
+select.shared-form-input {
+    appearance: none;
+    /*background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");*/
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    padding-right: 44px;
+    cursor: pointer;
+}
+
+select.shared-form-input {
+    cursor: pointer;
+}
+
+/* Textarea styling */
+textarea.shared-form-input {
+    min-height: 100px;
+    resize: vertical;
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.5;
+}
+
+/* Number input specific styling */
+.shared-form-input[type="number"] {
+    font-family: 'Courier New', monospace;
+    font-weight: 500;
+}
+
+/* Date input specific styling */
+.shared-form-input[type="date"] {
+    cursor: pointer;
+}
+
+/* Read-only form fields */
+.shared-form-input[readonly],
+.shared-form-input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Help text below form inputs */
+.shared-form-help-text {
+    margin: 8px 0 0 0;
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Currency symbol in inputs */
+.shared-form-input-currency {
+    position: relative;
+}
+
+.shared-form-input-currency .shared-form-input {
+    padding-left: 40px;
+}
+
+.shared-form-input-currency::before {
+    content: '₱';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-weight: 600;
+    z-index: 1;
+}
+
+/* Checkbox and radio styling */
+.shared-form-checkbox,
+.shared-form-radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.shared-form-checkbox input[type="checkbox"],
+.shared-form-radio input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #4CAF50;
+}
+
+.shared-form-checkbox-label,
+.shared-form-radio-label {
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Form field with icon */
+.shared-form-with-icon {
+    position: relative;
+}
+
+.shared-form-input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    pointer-events: none;
+}
+
+.shared-form-with-icon .shared-form-input {
+    padding-left: 44px;
+}
+
+/* ==================== */
+/* 3. STATUS & BADGES */
+/* ==================== */
+
+/* Status info container */
+.shared-status-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Status tag styling */
+.shared-status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #f0f7ff;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+}
+
+.shared-status-tag.shared-status-active {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border-color: #C8E6C9;
+}
+
+.shared-status-tag.shared-status-inactive {
+    background: #FFEBEE;
+    color: #C62828;
+    border-color: #FFCDD2;
+}
+
+.shared-status-tag.shared-status-pending {
+    background: #FFF3E0;
+    color: #EF6C00;
+    border-color: #FFE0B2;
+}
+
+/* Status badge styling inside forms */
+.shared-form-status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+.shared-form-status-active {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.shared-form-status-inactive {
+    background: #FFEBEE;
+    color: #C62828;
+}
+
+/* ==================== */
+/* 4. PAYMENT COMPONENTS */
+/* ==================== */
+
+/* Total amount display */
+.shared-total-amount {
+    background: #f8f9fa;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #333;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    margin-top: 8px;
+}
+
+/* Payment status indicator */
+.shared-payment-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+.shared-payment-status-paid {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #C8E6C9;
+}
+
+.shared-payment-status-unpaid {
+    background: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #FFCDD2;
+}
+
+.shared-payment-status-pending {
+    background: #FFF3E0;
+    color: #EF6C00;
+    border: 1px solid #FFE0B2;
+}
+
+/* Payment breakdown */
+.shared-payment-breakdown {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    border: 1px solid #eaeaea;
+}
+
+.shared-payment-breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.shared-payment-breakdown-item:last-child {
+    border-bottom: none;
+}
+
+.shared-payment-breakdown-label {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.shared-payment-breakdown-value {
+    font-weight: 600;
+    color: #333;
+    font-family: 'Courier New', monospace;
+}
+
+.shared-payment-breakdown-total {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1976d2;
+}
+
+/* Payment history preview */
+.shared-payment-history {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #eaeaea;
+}
+
+.shared-payment-history h4 {
+    margin: 0 0 12px 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.shared-payment-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.shared-payment-history-date {
+    color: #333;
+    font-weight: 500;
+}
+
+.shared-payment-history-amount {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+/* ==================== */
+/* 5. ROOM & TENANT COMPONENTS */
+/* ==================== */
+
+/* Room assignment specific styles */
+.room-tenant-info {
+    background: #f0f7ff;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 16px;
+    border: 1px solid #bbdefb;
+}
+
+.room-tenant-current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 12px;
+}
+
+.room-tenant-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+}
+
+.room-tenant-details {
+    flex: 1;
+}
+
+.room-tenant-name {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.room-tenant-id {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* Room status indicators */
+.room-status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.room-status-available {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border: 1px solid #C8E6C9;
+}
+
+.room-status-occupied {
+    background: #FFF3E0;
+    color: #EF6C00;
+    border: 1px solid #FFE0B2;
+}
+
+.room-status-maintenance {
+    background: #FFEBEE;
+    color: #C62828;
+    border: 1px solid #FFCDD2;
+}
+
+/* Room capacity info */
+.room-capacity-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f0f7ff;
+    border-radius: 6px;
+    border: 1px solid #bbdefb;
+    font-size: 0.85rem;
+    color: #1976d2;
+}
+
+/* Tenant assignment preview */
+.tenant-assignment-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-top: 12px;
+    border: 1px dashed #e0e0e0;
+}
+
+.tenant-assignment-avatar {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.tenant-assignment-details {
+    flex: 1;
+}
+
+.tenant-assignment-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+.tenant-assignment-action {
+    font-size: 0.85rem;
+    color: #4CAF50;
+    font-weight: 500;
+}
+
+/* No tenant assigned state */
+.no-tenant-assigned {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px dashed #e0e0e0;
+    text-align: center;
+    color: #666;
+}
+
+.no-tenant-icon {
+    font-size: 32px;
+    color: #999;
+    opacity: 0.7;
+}
+
+/* Search results dropdown (legacy) */
+.shared-search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+    margin-top: 4px;
+}
+
+.shared-search-result-item {
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.shared-search-result-item:hover {
+    background: #f8f9fa;
+}
+
+.shared-search-result-item:last-child {
+    border-bottom: none;
+}
+
+.shared-search-result-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.shared-search-result-email {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+/* ==================== */
+/* 6. TENANT SEARCH & SELECT */
+/* ==================== */
+
+/* Position relative for dropdown container */
+.relative {
+    position: relative;
+}
+
+/* Search input container */
+.search-input-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* Search input - remove dropdown arrow and add padding for clear button */
+.search-input-container input.shared-form-input {
+    padding: 14px 16px !important;
+    padding-right: 48px !important;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    background-image: none !important;
+}
+
+/* Search clear button */
+.search-clear-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.search-clear-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* Tenant select display */
+.tenant-select-display {
+    width: 100%;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 14px 16px !important;
+    background-color: white;
+    min-height: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.tenant-select-display:hover {
+    border-color: #1976d2;
+}
+
+/* Selected tenant info */
+.selected-tenant-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.selected-tenant-name {
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+    flex: 1;
+}
+
+.selected-tenant-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* No tenant selected state */
+.no-tenant-selected {
+    color: #999;
+    font-style: italic;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Tenant clear button */
+.tenant-clear-btn {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.tenant-clear-btn:hover {
+    background-color: #f0f0f0;
+    color: #dc3545;
+}
+
+/* Dropdown chevron */
+.dropdown-chevron {
+    transition: transform 0.2s;
+    color: #666;
+    flex-shrink: 0;
+}
+
+.rotate-180 {
+    transform: rotate(180deg);
+}
+
+/* Dropdowns */
+.tenant-search-dropdown,
+.tenant-select-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 4px;
+    z-index: 1000;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+/* Dropdown header */
+.dropdown-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid #eee;
+    background-color: #f8f9fa;
+}
+
+.dropdown-title {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.dropdown-count {
+    font-size: 12px;
+    color: #666;
+    background-color: #e9ecef;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* Dropdown list and items */
+.dropdown-list {
+    padding: 4px 0;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dropdown-item-selected {
+    background-color: #e7f3ff;
+}
+
+.dropdown-item-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dropdown-item-name {
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+}
+
+.dropdown-item-badge {
+    font-size: 11px;
+    color: #28a745;
+    background-color: #d4edda;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* Dropdown empty state */
+.dropdown-empty {
+    padding: 16px;
+    text-align: center;
+    color: #666;
+}
+
+.dropdown-empty-text {
+    font-size: 14px;
+}
+
+/* Make sure both fields have the exact same height */
+.shared-form-group .search-input-container .shared-form-input,
+.shared-form-group .tenant-select-display {
+    height: 46px;
+    min-height: 46px;
+    line-height: 1.5;
+}
+
+/* ==================== */
+/* 7. BUTTONS */
+/* ==================== */
+
+/* Button base styles */
+.shared-btn {
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shared-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.shared-btn-icon {
+    font-size: 14px;
+}
+
+/* Primary button */
+.shared-btn-primary {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+}
+.edit-tenant-btn {
+    background: linear-gradient(135deg, #da9e36 0%, #FF9800 100%);
+    color: white;
+}
+
+.shared-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(76, 175, 80, 0.25);
+}
+
+.shared-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Loading state for buttons */
+.shared-btn-loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.shared-btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin: -10px 0 0 -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: shared-spin 1s linear infinite;
+}
+
+.shared-btn-primary.shared-btn-loading::after {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+}
+
+/* ==================== */
+/* 8. ANIMATIONS */
+/* ==================== */
+
+@keyframes shared-modal-fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes shared-modal-slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes shared-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==================== */
+/* 9. MEDIA QUERIES */
+/* ==================== */
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+    .shared-modal-container {
+        width: 95%;
+        margin: 0 10px;
+    }
+
+    .shared-modal-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shared-modal-header {
+        padding: 20px;
+    }
+
+    .shared-modal-form {
+        padding: 20px;
+    }
+
+    .shared-modal-error,
+    .shared-modal-success,
+    .shared-modal-warning {
+        margin: 0 20px;
+        padding: 12px 20px;
+    }
+
+    .shared-modal-actions {
+        flex-direction: column;
+    }
+
+    .shared-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .tenant-assignment-preview {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .tenant-assignment-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 1rem;
+    }
+
+    .room-tenant-current {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .room-tenant-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .shared-total-amount {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .shared-form-input[type="number"] {
+        font-size: 15px;
+    }
+}
+
+/* Small tablets/mobile (640px and below) */
+@media (max-width: 640px) {
+    .shared-modal-container-sm,
+    .shared-modal-container-md,
+    .shared-modal-container-lg {
+        width: 95%;
+        margin: 0 10px;
+    }
+
+    .shared-status-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .shared-status-tag {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+    .shared-modal-header h2 {
+        font-size: 20px;
+    }
+
+    .shared-modal-subtitle {
+        font-size: 12px;
+    }
+
+    .shared-form-input {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .shared-modal-form {
+        padding: 24px;
+    }
+
+    .shared-modal-header,
+    .shared-modal-error,
+    .shared-modal-success,
+    .shared-modal-warning {
+        padding: 20px;
+    }
+
+    .shared-modal-error,
+    .shared-modal-success,
+    .shared-modal-warning {
+        margin: 0 20px;
+    }
+
+    .shared-total-amount {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .shared-form-input[type="number"] {
+        font-size: 14px;
+    }
+}
+
+
+/* ==================== */
+/* 10. VIEW TENANT SPECIFIC STYLES */
+/* ==================== */
+
+/* Stats Container */
+.shared-stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding: 24px 32px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.shared-stat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.shared-stat-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.shared-stat-icon {
+    font-size: 24px;
+    color: #1976d2;
+    background: #e3f2fd;
+    padding: 10px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.shared-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.shared-stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #333;
+    line-height: 1;
+}
+
+.shared-stat-label {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Tabs Container */
+.shared-tabs-container {
+    display: flex;
+    gap: 8px;
+    padding: 16px 32px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.shared-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: white;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.shared-tab-btn:hover {
+    background: #f0f7ff;
+    border-color: #1976d2;
+    color: #1976d2;
+}
+
+.shared-tab-active {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%) !important;
+    border-color: #4CAF50 !important;
+    color: white !important;
+}
+
+/* Section Title */
+.shared-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+/* Info Grid (for overview tab) */
+.shared-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.shared-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.shared-info-value {
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Activity List */
+.shared-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.shared-activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.shared-activity-item:hover {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.shared-activity-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    background: #e3f2fd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.shared-activity-icon {
+    font-size: 18px;
+    color: #1976d2;
+}
+
+.shared-activity-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.shared-activity-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.shared-activity-subtitle {
+    font-size: 12px;
+    color: #666;
+}
+
+/* Loading Container */
+.shared-loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px;
+}
+
+.shared-loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f0f0f0;
+    border-top: 4px solid #1976d2;
+    border-radius: 50%;
+    animation: shared-spin 1s linear infinite;
+}
+
+.shared-loading-text {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* Empty State */
+.shared-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 40px;
+    text-align: center;
+}
+
+.shared-empty-icon {
+    font-size: 48px;
+    color: #ccc;
+}
+
+.shared-empty-text {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+}
+
+/* Payment List & Cards */
+.shared-payment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.shared-payment-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.shared-payment-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.shared-payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.shared-payment-date {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.shared-payment-breakdown {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.shared-payment-breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.shared-payment-breakdown-label {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.shared-payment-breakdown-value {
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+.shared-payment-total {
+    padding-top: 12px;
+    border-top: 2px solid #e0e0e0;
+    margin-top: 4px;
+}
+
+.shared-payment-total .shared-payment-breakdown-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+}
+
+.shared-payment-breakdown-total {
+    font-size: 18px !important;
+    color: #1976d2 !important;
+    font-weight: 700 !important;
+}
+
+.shared-payment-footer {
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+}
+
+.shared-payment-paid-date {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Maintenance List & Cards */
+.shared-maintenance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.shared-maintenance-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.shared-maintenance-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.shared-maintenance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.shared-maintenance-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    background: #fff3e0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shared-maintenance-icon {
+    font-size: 18px;
+    color: #f57c00;
+}
+
+.shared-maintenance-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.shared-maintenance-date {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.shared-maintenance-body {
+    padding: 16px;
+}
+
+.shared-maintenance-message {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.shared-maintenance-footer {
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+}
+
+.shared-maintenance-updated {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Modal Footer */
+.shared-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.shared-footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ==================== */
+/* 11. RESPONSIVE FOR VIEW TENANT */
+/* ==================== */
+
+/* Tablets (768px and below) */
+@media (max-width: 768px) {
+    .shared-modal-container-lg {
+        width: 95%;
+        max-width: 95%;
+    }
+
+    .shared-stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 16px 20px;
+        gap: 10px;
+    }
+
+    .shared-stat-item {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .shared-stat-icon {
+        font-size: 20px;
+        padding: 8px;
+    }
+
+    .shared-stat-value {
+        font-size: 16px;
+    }
+
+    .shared-stat-label {
+        font-size: 11px;
+    }
+
+    .shared-tabs-container {
+        padding: 12px 20px;
+        gap: 6px;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .shared-tab-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+        flex-shrink: 0;
+    }
+
+    .shared-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .shared-modal-form {
+        padding: 20px;
+        max-height: calc(90vh - 280px);
+    }
+
+    .shared-modal-footer {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+        padding: 16px 20px;
+    }
+
+    .shared-footer-info {
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .shared-modal-footer .shared-btn {
+        width: 100%;
+    }
+
+    .shared-payment-card,
+    .shared-maintenance-card {
+        margin: 0 -4px;
+    }
+}
+
+/* Small tablets/mobile (640px and below) */
+@media (max-width: 640px) {
+    .shared-modal-header {
+        padding: 16px 20px;
+    }
+
+    .shared-modal-header h2 {
+        font-size: 20px;
+    }
+
+    .shared-modal-subtitle {
+        font-size: 12px;
+    }
+
+    .shared-stats-container {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .shared-stat-item {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+
+    .shared-tabs-container {
+        padding: 12px 16px;
+        gap: 8px;
+    }
+
+    .shared-tab-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .shared-modal-form {
+        padding: 16px;
+    }
+
+    .shared-section-title {
+        font-size: 15px;
+    }
+
+    .shared-activity-item {
+        padding: 12px;
+    }
+
+    .shared-activity-icon-wrapper {
+        width: 36px;
+        height: 36px;
+    }
+
+    .shared-activity-icon {
+        font-size: 16px;
+    }
+
+    .shared-payment-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .shared-payment-breakdown {
+        padding: 12px;
+    }
+
+    .shared-payment-footer {
+        padding: 10px 12px;
+    }
+
+    .shared-maintenance-header {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .shared-maintenance-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .shared-maintenance-body {
+        padding: 12px;
+    }
+
+    .shared-maintenance-footer {
+        padding: 10px 12px;
+    }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+    .shared-modal-container-lg {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        max-height: 100vh;
+    }
+
+    .shared-modal-header {
+        padding: 14px 16px;
+        border-radius: 0;
+    }
+
+    .shared-modal-header-content {
+        gap: 12px;
+    }
+
+    .shared-modal-header-icon {
+        font-size: 24px;
+        padding: 10px;
+    }
+
+    .shared-modal-header h2 {
+        font-size: 18px;
+    }
+
+    .shared-modal-subtitle {
+        font-size: 11px;
+    }
+
+    .shared-stats-container {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .shared-stat-item {
+        padding: 10px;
+    }
+
+    .shared-stat-value {
+        font-size: 15px;
+    }
+
+    .shared-stat-label {
+        font-size: 10px;
+    }
+
+    .shared-tabs-container {
+        padding: 10px 12px;
+        gap: 6px;
+    }
+
+    .shared-tab-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        gap: 6px;
+    }
+
+    .shared-tab-btn svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .shared-modal-form {
+        padding: 12px;
+        max-height: calc(100vh - 320px);
+    }
+
+    .shared-section-title {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .shared-info-value {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .shared-activity-item {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .shared-activity-icon-wrapper {
+        width: 32px;
+        height: 32px;
+    }
+
+    .shared-activity-icon {
+        font-size: 14px;
+    }
+
+    .shared-activity-title {
+        font-size: 13px;
+    }
+
+    .shared-activity-subtitle {
+        font-size: 11px;
+    }
+
+    .shared-empty-state {
+        padding: 30px 12px;
+    }
+
+    .shared-empty-icon {
+        font-size: 40px;
+    }
+
+    .shared-empty-text {
+        font-size: 13px;
+    }
+
+    .shared-payment-card,
+    .shared-maintenance-card {
+        margin: 0;
+        border-radius: 8px;
+    }
+
+    .shared-payment-header {
+        padding: 10px;
+    }
+
+    .shared-payment-date {
+        font-size: 12px;
+    }
+
+    .shared-payment-breakdown {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .shared-payment-breakdown-item {
+        padding: 6px 0;
+    }
+
+    .shared-payment-breakdown-label {
+        font-size: 12px;
+    }
+
+    .shared-payment-breakdown-value {
+        font-size: 12px;
+    }
+
+    .shared-payment-total .shared-payment-breakdown-label {
+        font-size: 14px;
+    }
+
+    .shared-payment-breakdown-total {
+        font-size: 15px !important;
+    }
+
+    .shared-payment-footer {
+        padding: 8px 10px;
+    }
+
+    .shared-payment-paid-date {
+        font-size: 11px;
+    }
+
+    .shared-maintenance-header {
+        padding: 10px;
+    }
+
+    .shared-maintenance-icon-wrapper {
+        width: 32px;
+        height: 32px;
+    }
+
+    .shared-maintenance-icon {
+        font-size: 16px;
+    }
+
+    .shared-maintenance-date {
+        font-size: 12px;
+    }
+
+    .shared-maintenance-body {
+        padding: 10px;
+    }
+
+    .shared-maintenance-message {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .shared-maintenance-footer {
+        padding: 8px 10px;
+    }
+
+    .shared-maintenance-updated {
+        font-size: 11px;
+    }
+
+    .shared-modal-footer {
+        padding: 12px;
+        gap: 10px;
+        border-radius: 0;
+    }
+
+    .shared-footer-info {
+        gap: 6px;
+    }
+
+    .shared-status-tag {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+
+    .shared-modal-footer .shared-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* Extra small mobile (360px and below) */
+@media (max-width: 360px) {
+    .shared-modal-header h2 {
+        font-size: 16px;
+    }
+
+    .shared-stat-value {
+        font-size: 14px;
+    }
+
+    .shared-stat-label {
+        font-size: 9px;
+    }
+
+    .shared-tab-btn {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+
+    .shared-payment-breakdown-label,
+    .shared-payment-breakdown-value {
+        font-size: 11px;
+    }
+
+    .shared-payment-breakdown-total {
+        font-size: 14px !important;
+    }
+}
+/* ==================== */
+/* NEW SHARED COMPONENTS FOR VIEWROOMS */
+/* ==================== */
+
+/* Tenant Info Container */
+.shared-tenant-info-container {
+    background: white;
+    border: 1px solid #eaeaea;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+}
+
+.shared-tenant-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.shared-tenant-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4CAF50 0%, #43A047 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.shared-tenant-details {
+    flex: 1;
+}
+
+.shared-tenant-name {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    color: #333;
+}
+
+/* Empty State */
+.shared-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.shared-empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #f0f7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: #2196F3;
+}
+
+.shared-empty-title {
+    margin: 0 0 12px 0;
+    color: #333;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.shared-empty-text {
+    color: #666;
+    margin-bottom: 20px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* Table Styles */
+.shared-table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+}
+
+.shared-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.shared-table thead {
+    background: #f8f9fa;
+    border-bottom: 2px solid #eaeaea;
+}
+
+.shared-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.shared-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #333;
+    vertical-align: middle;
+}
+
+.shared-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.shared-table-row-active {
+    background: #f8f9fa !important;
+    border-left: 4px solid #4CAF50;
+}
+
+.shared-table-row-active td:first-child {
+    padding-left: 12px; /* Compensate for border */
+}
+
+/* Text utilities */
+.shared-text-muted {
+    color: #666;
+    font-size: 12px;
+    margin: 4px 0 0 0;
+}
+
+/* Additional badge colors */
+.shared-form-badge-info {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+/* Small content title */
+.shared-content-title-sm {
+    font-size: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* ==================== */
+/* RESPONSIVE FIXES FOR NEW COMPONENTS */
+/* ==================== */
+
+/* Tablets and below */
+@media (max-width: 768px) {
+    .shared-tenant-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .shared-tenant-avatar {
+        width: 80px;
+        height: 80px;
+    }
+
+    .shared-tenant-name {
+        font-size: 20px;
+    }
+
+    .shared-table th,
+    .shared-table td {
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .shared-empty-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .shared-empty-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+    .shared-tenant-info-container {
+        padding: 16px;
+    }
+
+    .shared-table-container {
+        margin: 0 -16px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .shared-table {
+        min-width: 600px; /* Allow horizontal scroll on small screens */
+    }
+
+    .shared-empty-state {
+        padding: 30px 16px;
+    }
+
+    .shared-empty-title {
+        font-size: 18px;
+    }
+
+    .shared-empty-text {
+        font-size: 14px;
+    }
+}
+
+/* Small mobile phones */
+@media (max-width: 360px) {
+    .shared-tenant-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .shared-tenant-name {
+        font-size: 18px;
+    }
+
+    .shared-table th,
+    .shared-table td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .shared-content-title-sm {
+        font-size: 14px;
+    }
+}
+
+
+/* Password Input Styles */
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-input-wrapper .shared-form-input {
+    width: 100%;
+    padding-right: 40px;
+    box-sizing: border-box;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    transition: color 0.2s;
+    z-index: 2;
+}
+
+.password-toggle-btn:hover {
+    color: #333;
+    background: transparent;
+}
+
+.password-toggle-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+.password-toggle-btn:focus {
+    outline: 2px solid #4CAF50;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.password-toggle-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Make sure the input text doesn't go behind the icon */
+.shared-form-input {
+    box-sizing: border-box;
+}
+
+/* Error styles */
+.shared-form-input-error {
+    border-color: #f44336 !important;
+    background-color: #fff8f8 !important;
+}
+
+.shared-form-error-text {
+    color: #f44336;
+    font-size: 12px;
+    margin-top: 4px;
+    margin-bottom: 0;
+}

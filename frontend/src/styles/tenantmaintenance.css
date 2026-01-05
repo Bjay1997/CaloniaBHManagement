@@ -1,0 +1,26 @@
+.tenant-maintenance {
+  padding: 20px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.tenant-maintenance button {
+  margin: 10px 0;
+  padding: 8px 16px;
+}
+
+.tenant-maintenance table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.tenant-maintenance th,
+.tenant-maintenance td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.tenant-maintenance th {
+  background-color: #f2f2f2;
+}

@@ -1,0 +1,70 @@
+.payment-history-container {
+    padding: 20px;
+    background-color: #f9f9f9;
+    width: 100%;
+}
+
+.payment-history-container h1 {
+    font-size: 24px;
+    margin-bottom: 24px;
+    color: #333;
+}
+
+/* Simple tenant selector */
+.tenant-selector {
+    margin-bottom: 24px;
+    max-width: 400px;
+}
+
+.tenant-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+}
+
+.simple-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.simple-select:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 1px rgba(25, 118, 210, 0.2);
+}
+
+/* The rest of the CSS remains exactly the same as before */
+.tenant-payment-history {
+    margin-top: 20px;
+}
+
+.tenant-payment-history table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tenant-payment-history th, .tenant-payment-history td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.tenant-payment-history th {
+    background-color: #f2f2f2;
+}
+.tenant-payment-history tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.tenant-payment-history tr:hover {
+    background-color: #ddd;
+}

@@ -1,0 +1,28 @@
+.edit-room-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.edit-room-box {
+  background: white;
+  padding: 25px;
+  width: 350px;
+  border-radius: 8px;
+}
+
+.edit-room-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cancel-btn {
+  background: gray;
+}
